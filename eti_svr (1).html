@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXPLORING THE INDIES 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;700;900&family=Barlow+Condensed:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue-deep:   #00050f;
+  --blue-mid:    #001a44;
+  --blue-bright: #0044bb;
+  --blue-glow:   #2277ff;
+  --red-deep:    #1a0000;
+  --red-mid:     #880000;
+  --red-bright:  #cc1100;
+  --red-glow:    #ff3322;
+  --chrome-1:    #444;
+  --chrome-2:    #aaa;
+  --chrome-3:    #e8e8e8;
+  --chrome-4:    #fff;
+  --gold:        #d4a800;
+  --gold-light:  #f0cc40;
+  --white:       #f0f4ff;
+  --text-dim:    rgba(200,215,240,0.65);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: #000814;
+  color: var(--white);
+  font-family: 'Barlow Condensed', sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.10) 2px,
+    rgba(0,0,0,0.10) 4px
+  );
+  pointer-events: none;
+  z-index: 9000;
+  animation: scanPulse 6s ease-in-out infinite;
+}
+@keyframes scanPulse { 0%,100%{opacity:.7} 50%{opacity:.3} }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--blue-bright) 0%, var(--red-bright) 100%);
+}
+::selection { background: rgba(0,80,200,0.5); color: #fff; }
+
+/* LOGO TEXT FALLBACK */
+.logo-text-fallback {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  color: transparent;
+  background: linear-gradient(90deg, #88bbff, #fff, #ff8877);
+  -webkit-background-clip: text;
+  background-clip: text;
+  white-space: nowrap;
+  text-shadow: none;
+  filter: drop-shadow(0 0 8px rgba(30,100,255,0.6));
+}
+.hero-logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 7vw, 5.5rem);
+  letter-spacing: 0.1em;
+  color: transparent;
+  background: linear-gradient(180deg, #88bbff 0%, #2266ff 40%, #ffffff 55%, #ff3322 70%, #aa0000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  line-height: 1;
+  filter:
+    drop-shadow(0 0 30px rgba(30,100,255,0.5))
+    drop-shadow(0 0 60px rgba(200,20,0,0.35))
+    drop-shadow(0 8px 20px rgba(0,0,0,0.9));
+  animation: logoPulse 3s ease-in-out infinite;
+}
+@keyframes logoPulse {
+  0%,100%{filter:drop-shadow(0 0 30px rgba(30,100,255,0.5)) drop-shadow(0 0 60px rgba(200,20,0,0.35)) drop-shadow(0 8px 20px rgba(0,0,0,.9));}
+  50%{filter:drop-shadow(0 0 50px rgba(60,140,255,0.9)) drop-shadow(0 0 80px rgba(255,40,0,0.6)) drop-shadow(0 8px 20px rgba(0,0,0,.9));}
+}
+
+#chrome-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 8000;
+  background: linear-gradient(90deg,
+    #000c24 0%, #001540 30%,
+    #1a0000 70%, #300002 100%
+  );
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg,
+    var(--blue-glow) 0%,
+    var(--chrome-3) 40%,
+    var(--chrome-3) 60%,
+    var(--red-glow) 100%
+  ) 1;
+  box-shadow:
+    0 4px 30px rgba(0,0,0,0.9),
+    0 1px 0 rgba(255,255,255,0.06),
+    0 0 40px rgba(0,40,180,0.25);
+}
+
+.header-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  height: 68px;
+  padding: 0 20px;
+  gap: 10px;
+}
+
+.header-divider {
+  width: 2px;
+  height: 36px;
+  background: linear-gradient(180deg, transparent, var(--chrome-3), transparent);
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-decoration: none;
+  padding: 8px 13px;
+  position: relative;
+  transition: color 0.15s;
+  clip-path: polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+  border: 1px solid transparent;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: #fff;
+  border-color: rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.05);
+  text-shadow: 0 0 10px rgba(100,160,255,0.9);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 4px; right: 4px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue-glow), var(--chrome-3), var(--red-glow));
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+.nav-shop-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+  padding: 9px 18px;
+  background: linear-gradient(135deg, var(--red-mid) 0%, var(--red-bright) 60%, #ff2200 100%);
+  clip-path: polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  box-shadow: 0 0 16px rgba(220,30,0,0.5), inset 0 1px 0 rgba(255,150,150,0.2);
+  transition: all 0.15s;
+  margin-left: auto;
+}
+.nav-shop-btn:hover {
+  box-shadow: 0 0 30px rgba(255,50,0,0.9);
+  background: linear-gradient(135deg, #aa0000 0%, #ff1100 60%, #ff4400 100%);
+}
+
+.hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:4px; margin-left:auto; }
+.hamburger span { display:block; width:24px; height:2px; background:var(--chrome-3); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 68px; left:0; right:0;
+  background: rgba(0,8,20,0.98);
+  border-bottom: 2px solid var(--blue-bright);
+  z-index: 7999;
+  padding: 14px 20px;
+  flex-direction: column;
+  gap: 4px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  text-decoration: none;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  text-transform: uppercase;
+}
+.mobile-menu a:hover { color: var(--blue-glow); }
+
+.svr-divider {
+  height: 5px;
+  background: linear-gradient(90deg,
+    #000 0%,
+    var(--blue-bright) 10%,
+    var(--chrome-2) 30%,
+    var(--chrome-4) 48%,
+    var(--chrome-4) 52%,
+    var(--chrome-2) 70%,
+    var(--red-bright) 90%,
+    #000 100%
+  );
+  box-shadow: 0 2px 12px rgba(0,0,0,0.8);
+}
+
+.ticker-wrap {
+  background: linear-gradient(90deg, var(--blue-mid) 0%, #000a1e 50%, var(--red-deep) 100%);
+  border-top: 2px solid var(--blue-bright);
+  border-bottom: 2px solid var(--red-bright);
+  overflow: hidden;
+  padding: 7px 0;
+  position: relative;
+}
+.ticker-label {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: linear-gradient(135deg, var(--red-mid) 0%, var(--red-bright) 100%);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.52rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #fff;
+  z-index: 3;
+  white-space: nowrap;
+  border-right: 2px solid var(--chrome-3);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+.ticker-inner {
+  display: flex;
+  gap: 60px;
+  animation: tickScroll 28s linear infinite;
+  padding-left: 130px;
+  white-space: nowrap;
+}
+.ticker-inner span {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: rgba(200,220,255,0.85);
+}
+.ticker-inner span::before { content: '◆ '; color: var(--gold-light); }
+@keyframes tickScroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+#home {
+  min-height: 100vh;
+  padding-top: 68px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(125deg,
+      #000c22 0%,
+      #001a44 28%,
+      #000610 45%,
+      #1a0000 56%,
+      #380002 75%,
+      #1a0000 100%
+    );
+}
+
+.hero-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.spot {
+  position: absolute;
+  top: -20%;
+  width: 180px;
+  height: 120%;
+  opacity: 0;
+  transform-origin: top center;
+  animation: spotSway 5s ease-in-out infinite;
+}
+.spot-blue {
+  background: linear-gradient(180deg, rgba(30,100,255,0.18) 0%, transparent 80%);
+  border-left: 1px solid rgba(100,160,255,0.08);
+  border-right: 1px solid rgba(100,160,255,0.08);
+}
+.spot-red {
+  background: linear-gradient(180deg, rgba(220,30,0,0.15) 0%, transparent 80%);
+  border-left: 1px solid rgba(255,80,40,0.08);
+  border-right: 1px solid rgba(255,80,40,0.08);
+}
+.spot:nth-child(1){left:5%;animation-delay:0s;animation-duration:4.5s;}
+.spot:nth-child(2){left:22%;animation-delay:1.2s;animation-duration:5.2s;}
+.spot:nth-child(3){left:42%;animation-delay:0.6s;animation-duration:4.8s;}
+.spot:nth-child(4){left:62%;animation-delay:2s;animation-duration:5.5s;}
+.spot:nth-child(5){left:80%;animation-delay:0.9s;animation-duration:4.2s;}
+@keyframes spotSway {
+  0%,100%{transform:rotate(-12deg);opacity:.6;}
+  50%{transform:rotate(12deg);opacity:1;}
+}
+
+.hero-glow-blue {
+  position: absolute;
+  left: -10%;
+  top: 10%;
+  width: 60%;
+  height: 80%;
+  background: radial-gradient(ellipse, rgba(0,80,220,0.20) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-glow-red {
+  position: absolute;
+  right: -10%;
+  top: 10%;
+  width: 60%;
+  height: 80%;
+  background: radial-gradient(ellipse, rgba(200,20,0,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 50%;
+  background-image:
+    linear-gradient(rgba(0,60,200,0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,60,200,0.10) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(600px) rotateX(25deg);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 0 24px;
+  max-width: 900px;
+}
+
+.hero-logo-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  background: linear-gradient(90deg, var(--blue-mid) 0%, #000 50%, var(--red-deep) 100%);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-left: 3px solid var(--blue-glow);
+  border-right: 3px solid var(--red-glow);
+  padding: 7px 22px;
+  color: rgba(200,215,255,0.8);
+  margin-bottom: 24px;
+  box-shadow: 0 0 20px rgba(0,40,180,0.3), 0 0 20px rgba(180,20,0,0.3);
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.4rem, 8vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+  position: relative;
+}
+.hero-title .blue-line {
+  display: block;
+  color: transparent;
+  background: linear-gradient(180deg, #88bbff 0%, #2266ff 40%, #0033bb 80%, #001166 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(0,100,255,0.8)) drop-shadow(0 4px 0 rgba(0,0,60,1));
+  animation: titleGlitch 9s ease-in-out infinite;
+}
+.hero-title .red-line {
+  display: block;
+  color: transparent;
+  background: linear-gradient(180deg, #ffaaaa 0%, #ff3322 40%, #cc1100 80%, #660000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(220,30,0,0.8)) drop-shadow(0 4px 0 rgba(60,0,0,1));
+}
+@keyframes titleGlitch {
+  0%,91%,100%{transform:none;filter:drop-shadow(0 0 20px rgba(0,100,255,.8)) drop-shadow(0 4px 0 rgba(0,0,60,1));}
+  92%{transform:translateX(-4px);filter:hue-rotate(20deg) drop-shadow(0 0 20px rgba(0,100,255,.8));}
+  93%{transform:translateX(4px);}
+  94%{transform:none;}
+  95%{transform:translateX(-2px) skewX(-3deg);}
+  96%{transform:none;}
+}
+
+.hero-sub {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(0.55rem, 1.5vw, 0.85rem);
+  font-weight: 400;
+  letter-spacing: 0.35em;
+  color: var(--text-dim);
+  margin-bottom: 36px;
+}
+.hero-sub span { color: var(--gold-light); margin: 0 6px; }
+
+.svr-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 36px;
+  clip-path: polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);
+  transition: all 0.15s;
+  position: relative;
+  cursor: pointer;
+  border: none;
+}
+
+.svr-btn.blue {
+  background: linear-gradient(180deg, #4488ff 0%, #1155dd 20%, #0033aa 50%, #001a77 80%, #000e55 100%);
+  color: #fff;
+  box-shadow: 0 0 24px rgba(0,80,255,0.5), inset 0 1px 0 rgba(150,200,255,0.4), inset 0 -1px 0 rgba(0,0,0,0.4);
+  text-shadow: 0 0 10px rgba(100,180,255,0.9);
+}
+.svr-btn.blue:hover {
+  box-shadow: 0 0 44px rgba(0,100,255,0.9), inset 0 1px 0 rgba(150,200,255,0.4);
+  background: linear-gradient(180deg, #66aaff 0%, #2266ee 20%, #0044cc 50%, #002299 100%);
+  transform: translateY(-2px);
+}
+.svr-btn.red {
+  background: linear-gradient(180deg, #ff5544 0%, #dd1100 20%, #aa0000 50%, #770000 80%, #440000 100%);
+  color: #fff;
+  box-shadow: 0 0 24px rgba(220,30,0,0.5), inset 0 1px 0 rgba(255,150,130,0.4), inset 0 -1px 0 rgba(0,0,0,0.4);
+  text-shadow: 0 0 10px rgba(255,120,100,0.9);
+}
+.svr-btn.red:hover {
+  box-shadow: 0 0 44px rgba(255,40,0,0.9), inset 0 1px 0 rgba(255,150,130,0.4);
+  transform: translateY(-2px);
+}
+.svr-btn.chrome {
+  background: linear-gradient(180deg, var(--chrome-4) 0%, var(--chrome-3) 20%, var(--chrome-2) 50%, var(--chrome-1) 80%, #222 100%);
+  color: #111;
+  box-shadow: 0 0 12px rgba(255,255,255,0.2), inset 0 1px 0 rgba(255,255,255,0.8);
+  text-shadow: none;
+}
+.svr-btn.chrome:hover { transform: translateY(-2px); box-shadow: 0 0 24px rgba(255,255,255,0.4); }
+
+.hero-buttons { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:44px; }
+
+.hero-stats {
+  display: inline-flex;
+  gap: 0;
+  background: linear-gradient(90deg, rgba(0,20,60,0.9) 0%, rgba(0,0,0,0.95) 50%, rgba(40,0,0,0.9) 100%);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-left: 2px solid var(--blue-glow);
+  border-right: 2px solid var(--red-glow);
+}
+.stat-item { padding: 12px 26px; border-right: 1px solid rgba(255,255,255,0.08); text-align: center; }
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--chrome-3);
+  text-shadow: 0 0 10px rgba(200,220,255,0.6), 0 2px 0 rgba(0,0,0,0.8);
+  display: block;
+  line-height: 1;
+}
+.stat-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.14em;
+  color: rgba(180,200,230,0.5);
+  text-transform: uppercase;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 28px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  opacity: 0.45;
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+.scroll-hint span { font-family: 'Share Tech Mono', monospace; font-size: 0.5rem; letter-spacing: 0.2em; color: var(--text-dim); }
+.scroll-arrow { width: 16px; height: 16px; border-right: 2px solid var(--chrome-3); border-bottom: 2px solid var(--chrome-3); transform: rotate(45deg); }
+@keyframes scrollBounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+section { padding: 80px 0; }
+.container { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
+
+.section-header { display:flex; align-items:center; gap:16px; margin-bottom:44px; }
+
+.section-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  padding: 5px 14px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.section-tag.blue { color: var(--blue-glow); border: 1px solid rgba(0,100,255,0.4); background: rgba(0,60,200,0.08); }
+.section-tag.red  { color: var(--red-glow);  border: 1px solid rgba(200,30,0,0.4);  background: rgba(180,20,0,0.08); }
+.section-tag.chrome { color: var(--chrome-3); border: 1px solid rgba(200,210,230,0.3); background: rgba(200,210,230,0.04); }
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem,5vw,3.2rem);
+  letter-spacing: 0.07em;
+  line-height: 1;
+}
+.section-title .blue   { color: transparent; background: linear-gradient(180deg,#88bbff,#2266ff); -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 0 8px rgba(0,100,255,.6)); }
+.section-title .red    { color: transparent; background: linear-gradient(180deg,#ff8877,#dd2200); -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 0 8px rgba(220,30,0,.6)); }
+.section-title .chrome { color: var(--chrome-3); text-shadow:0 0 10px rgba(200,215,255,0.4); }
+
+.section-line {
+  flex: 1;
+  height: 2px;
+  min-width: 30px;
+  background: linear-gradient(90deg, rgba(0,100,255,0.6) 0%, var(--chrome-3) 40%, var(--red-bright) 80%, transparent 100%);
+}
+
+.bg-blue-dark { background: linear-gradient(180deg, #00060f 0%, #000a1e 100%); }
+.bg-red-dark  { background: linear-gradient(180deg, #0a0000 0%, #0f0000 100%); }
+.bg-neutral   { background: linear-gradient(180deg, #050508 0%, #080810 100%); }
+
+/* PODCAST */
+#podcast { background: linear-gradient(135deg, #00060f 0%, #000c1f 50%, #080000 100%); }
+.podcast-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+
+.yt-screen-panel {
+  background: linear-gradient(135deg, #030518 0%, #060a22 50%, #030518 100%);
+  border: 2px solid rgba(0,60,200,0.35);
+  box-shadow: 0 0 30px rgba(0,40,180,0.2), inset 0 0 30px rgba(0,20,80,0.3);
+  overflow: hidden;
+}
+.yt-inner {
+  background: linear-gradient(135deg, #020410 0%, #050818 60%, #020410 100%);
+  padding: 32px 20px;
+  text-align: center;
+  position: relative;
+}
+.yt-inner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.12) 3px,rgba(0,0,0,0.12) 4px);
+  pointer-events: none;
+}
+.yt-play-btn {
+  width: 88px; height: 88px;
+  background: radial-gradient(circle at 40% 35%, #ff5544 0%, #cc1100 50%, #880000 100%);
+  border-radius: 50%;
+  border: 3px solid rgba(255,150,130,0.4);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 18px;
+  font-size: 2rem;
+  text-decoration: none;
+  box-shadow: 0 0 30px rgba(220,30,0,0.5), 0 0 60px rgba(220,30,0,0.2), inset 0 2px 0 rgba(255,150,130,0.3);
+  transition: transform 0.2s;
+  animation: ytPulse 2.5s ease-in-out infinite;
+  position: relative; z-index: 1;
+}
+.yt-play-btn:hover { transform: scale(1.1); }
+@keyframes ytPulse {
+  0%,100%{box-shadow:0 0 30px rgba(220,30,0,.5),0 0 60px rgba(220,30,0,.2),inset 0 2px 0 rgba(255,150,130,.3);}
+  50%{box-shadow:0 0 50px rgba(255,50,10,.9),0 0 100px rgba(220,30,0,.4),inset 0 2px 0 rgba(255,150,130,.3);}
+}
+.yt-channel-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  color: var(--chrome-3);
+  margin-bottom: 6px;
+  position: relative; z-index: 1;
+  text-shadow: 0 0 14px rgba(200,220,255,0.5);
+}
+.yt-desc { font-size: 0.85rem; color: var(--text-dim); line-height: 1.7; position:relative; z-index:1; }
+.yt-bezel {
+  background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+  border-top: 2px solid #333;
+  padding: 7px 14px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.yt-bezel span { font-family: 'Share Tech Mono', monospace; font-size: 0.52rem; color: #555; letter-spacing: 0.1em; }
+.yt-live { color: #44ee88 !important; }
+
+.plat-grid { display: flex; flex-direction: column; gap: 6px; }
+.plat-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  background: linear-gradient(135deg, rgba(0,20,60,0.8) 0%, rgba(0,10,30,0.95) 100%);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 3px solid var(--blue-bright);
+  color: var(--text-dim);
+  text-decoration: none;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transition: all 0.2s;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+.plat-link:hover { border-left-color: var(--red-glow); color: #fff; background: linear-gradient(135deg, rgba(0,40,120,0.8) 0%, rgba(20,0,40,0.95) 100%); box-shadow: 0 0 16px rgba(0,60,200,0.25); }
+.plat-link .pi { font-size: 1.2rem; flex-shrink:0; }
+.plat-coming-soon { opacity: 0.45; cursor: default; pointer-events: none; }
+.cs-tag { margin-left: auto; font-family: 'Share Tech Mono', monospace; font-size: 0.48rem; letter-spacing: 0.12em; color: var(--gold-light); border: 1px solid rgba(212,168,0,0.4); padding: 2px 6px; }
+
+/* MERCH */
+#merch { background: linear-gradient(135deg, #050000 0%, #0a0000 50%, #050000 100%); }
+.merch-lock-box {
+  max-width: 580px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #050008 0%, #0f0003 50%, #050008 100%);
+  border: 2px solid rgba(180,140,0,0.35);
+  padding: 60px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(180,140,0,0.12);
+}
+.merch-lock-box::before {
+  content: '';
+  position: absolute; top:0; left:0; right:0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue-bright) 0%, var(--gold) 50%, var(--red-bright) 100%);
+}
+.merch-lock-box::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(180,140,0,0.02) 30px, rgba(180,140,0,0.02) 31px);
+  pointer-events: none;
+}
+.lock-icon { font-size: 5rem; display: block; margin-bottom: 20px; filter: drop-shadow(0 0 16px rgba(212,168,0,0.5)); animation: lockPulse 2.5s ease-in-out infinite; position:relative; z-index:1; }
+@keyframes lockPulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.06);} }
+.lock-h { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; letter-spacing:0.1em; color:var(--gold-light); text-shadow:0 0 20px rgba(212,168,0,0.6); margin-bottom:10px; position:relative; z-index:1; }
+.lock-p { font-size:0.9rem; color:var(--text-dim); margin-bottom:28px; line-height:1.7; position:relative; z-index:1; }
+.pw-form { display:flex; flex-direction:column; gap:10px; max-width:280px; margin:0 auto; position:relative; z-index:1; }
+.pw-input {
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(212,168,0,0.35);
+  color: var(--gold-light);
+  padding: 13px 16px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+  outline: none;
+  transition: all 0.2s;
+  clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+}
+.pw-input:focus { border-color: var(--gold); background: rgba(60,40,0,0.3); box-shadow: 0 0 20px rgba(212,168,0,0.2); }
+.pw-input::placeholder { color: rgba(212,168,0,0.3); letter-spacing:0.1em; }
+.pw-err { font-family:'Share Tech Mono',monospace; font-size:0.6rem; letter-spacing:0.15em; color:var(--red-glow); display:none; text-transform:uppercase; }
+.pw-err.show { display:block; }
+#merch-unlocked { display:none; }
+#merch-unlocked.open { display:block; }
+.merch-cs-box {
+  background: linear-gradient(135deg, #050008 0%, #0a0002 100%);
+  border: 2px solid rgba(100,0,200,0.3);
+  padding: 60px 40px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(100,0,200,0.1);
+}
+.merch-cs-box h3 { font-family:'Bebas Neue',sans-serif; font-size:2.5rem; letter-spacing:0.1em; color:rgba(180,150,255,0.6); margin-bottom:12px; text-shadow:0 0 20px rgba(100,0,200,0.4); }
+.merch-cs-box p { font-size:0.9rem; color:rgba(180,160,220,0.6); line-height:1.7; margin-bottom:20px; }
+
+/* WHY */
+.why-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 3px; }
+.why-card {
+  padding: 26px 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s;
+}
+.why-card.blue-side { background: linear-gradient(180deg, #040c20 0%, #020810 100%); border: 1px solid rgba(0,60,200,0.15); }
+.why-card.red-side  { background: linear-gradient(180deg, #120200 0%, #080100 100%); border: 1px solid rgba(180,20,0,0.15); }
+.why-card.blue-side:hover { border-color: rgba(0,100,255,0.4); box-shadow: 0 0 20px rgba(0,60,200,0.15); }
+.why-card.red-side:hover  { border-color: rgba(220,40,0,0.4); box-shadow: 0 0 20px rgba(180,20,0,0.15); }
+.why-card::before {
+  content: '';
+  position: absolute; top:0; left:0; right:0; height: 3px;
+  transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+}
+.why-card.blue-side::before { background: linear-gradient(90deg, var(--blue-bright), var(--chrome-3)); }
+.why-card.red-side::before  { background: linear-gradient(90deg, var(--red-bright), var(--chrome-3)); }
+.why-card:hover::before { transform: scaleX(1); }
+.why-icon { font-size: 2.2rem; margin-bottom: 14px; display: block; }
+.why-num { font-family:'Share Tech Mono',monospace; font-size:0.52rem; letter-spacing:0.2em; margin-bottom:10px; }
+.why-card.blue-side .why-num { color:rgba(0,120,255,0.6); }
+.why-card.red-side  .why-num { color:rgba(200,40,0,0.6); }
+.why-title { font-family:'Bebas Neue',sans-serif; font-size:1.25rem; letter-spacing:0.06em; color:var(--white); margin-bottom:8px; }
+.why-text { font-size:0.85rem; color:var(--text-dim); line-height:1.6; }
+
+/* ABOUT */
+.about-layout { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+.about-visual {
+  background: linear-gradient(135deg, #020410 0%, #050818 50%, #020410 100%);
+  border: 2px solid rgba(0,60,200,0.25);
+  padding: 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0,30,150,0.15);
+}
+.about-visual::before {
+  content: 'ETI';
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 10rem;
+  position: absolute; left:50%; top:50%;
+  transform: translate(-50%,-50%);
+  color: rgba(0,60,200,0.05);
+  pointer-events: none;
+  letter-spacing: 0.1em;
+}
+.career-badge {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--gold-light);
+  background: rgba(212,168,0,0.06);
+  border: 1px solid rgba(212,168,0,0.3);
+  padding: 5px 14px;
+  display: inline-block;
+  margin-bottom: 22px;
+}
+.about-shield { font-size:7rem; display:block; margin-bottom:18px; filter:drop-shadow(0 0 16px rgba(0,80,255,0.4)); }
+.about-brand-name { font-family:'Orbitron',sans-serif; font-size:0.6rem; letter-spacing:0.18em; color:var(--blue-glow); }
+.about-brand-sub { font-family:'Share Tech Mono',monospace; font-size:0.5rem; color:rgba(180,200,230,0.4); margin-top:6px; letter-spacing:0.1em; }
+.about-mission { font-family:'Share Tech Mono',monospace; font-size:0.58rem; letter-spacing:0.18em; color:var(--blue-glow); margin-bottom:14px; text-transform:uppercase; }
+.about-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(1.8rem,3.5vw,2.6rem); letter-spacing:0.05em; color:var(--white); line-height:1; margin-bottom:18px; }
+.about-text { font-size:0.92rem; color:var(--text-dim); line-height:1.8; margin-bottom:14px; }
+.timeline { margin-top:24px; display:flex; flex-direction:column; gap:12px; }
+.tl-item { display:flex; gap:14px; align-items:flex-start; }
+.tl-yr { font-family:'Orbitron',sans-serif; font-size:0.6rem; font-weight:700; color:var(--blue-glow); min-width:48px; padding-top:3px; }
+.tl-ev { font-size:0.88rem; color:var(--text-dim); line-height:1.6; border-left:1px solid rgba(0,80,200,0.35); padding-left:14px; }
+
+/* CONTACT */
+.contact-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:3px; }
+.contact-card {
+  padding: 26px 22px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.contact-card.blue { background:linear-gradient(180deg,#040c20 0%,#020810 100%); border:1px solid rgba(0,60,200,0.12); }
+.contact-card.red  { background:linear-gradient(180deg,#120200 0%,#080100 100%); border:1px solid rgba(180,20,0,0.12); }
+.contact-card.mid  { background:linear-gradient(180deg,#050508 0%,#030308 100%); border:1px solid rgba(200,210,230,0.08); }
+.contact-card.blue:hover { border-color:rgba(0,100,255,0.3); box-shadow:0 0 20px rgba(0,60,200,0.12); }
+.contact-card.red:hover  { border-color:rgba(220,40,0,0.3); box-shadow:0 0 20px rgba(180,20,0,0.12); }
+.contact-icon { font-size:1.8rem; margin-bottom:10px; display:block; }
+.contact-type { font-family:'Share Tech Mono',monospace; font-size:0.52rem; letter-spacing:0.15em; margin-bottom:6px; text-transform:uppercase; }
+.contact-card.blue .contact-type { color:var(--blue-glow); }
+.contact-card.red  .contact-type { color:var(--red-glow); }
+.contact-card.mid  .contact-type { color:var(--chrome-2); }
+.contact-title { font-family:'Bebas Neue',sans-serif; font-size:1.2rem; letter-spacing:0.06em; color:var(--white); margin-bottom:8px; }
+.contact-desc { font-size:0.85rem; color:var(--text-dim); line-height:1.6; margin-bottom:14px; }
+.contact-cta { font-family:'Orbitron',sans-serif; font-size:0.52rem; font-weight:700; letter-spacing:0.12em; transition:gap 0.2s; display:flex; align-items:center; gap:6px; text-decoration:none; }
+.contact-card.blue .contact-cta { color:var(--blue-glow); }
+.contact-card.red  .contact-cta { color:var(--red-glow); }
+.contact-card.mid  .contact-cta { color:var(--chrome-2); }
+.social-btn-row { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:36px; }
+
+/* FOOTER */
+footer {
+  background: linear-gradient(180deg, #000408 0%, #000204 100%);
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--blue-bright) 0%, var(--chrome-3) 40%, var(--chrome-3) 60%, var(--red-bright) 100%) 1;
+  padding: 48px 0 24px;
+  position: relative;
+}
+footer::before {
+  content: '';
+  position: absolute; top:0; left:0; right:0; height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--blue-glow) 20%, var(--chrome-3) 50%, var(--red-glow) 80%, transparent 100%);
+  box-shadow: 0 0 20px rgba(0,80,255,0.3), 0 0 20px rgba(200,30,0,0.3);
+}
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:40px; }
+.footer-logo-text { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:0.1em; color:var(--white); margin-bottom:10px; display:block; }
+.footer-logo-text span { color:var(--blue-glow); }
+.footer-desc { font-size:0.88rem; color:rgba(180,200,230,0.5); line-height:1.7; margin-bottom:20px; }
+.footer-socials { display:flex; gap:8px; }
+.social-icon {
+  width:36px; height:36px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+  border: 1px solid rgba(255,255,255,0.08);
+  display:flex; align-items:center; justify-content:center;
+  color: rgba(180,200,230,0.6);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.2s;
+  clip-path: polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%);
+}
+.social-icon:hover { background:var(--blue-mid); border-color:var(--blue-glow); color:#fff; box-shadow:0 0 12px rgba(0,100,255,0.4); }
+.footer-col-title { font-family:'Orbitron',sans-serif; font-size:0.55rem; font-weight:700; letter-spacing:0.15em; color:var(--chrome-2); margin-bottom:14px; text-transform:uppercase; border-bottom:1px solid rgba(0,80,200,0.25); padding-bottom:7px; }
+.footer-links { list-style:none; display:flex; flex-direction:column; gap:7px; }
+.footer-links a { font-size:0.88rem; color:rgba(180,200,230,0.5); text-decoration:none; transition:color 0.2s; display:flex; align-items:center; gap:5px; }
+.footer-links a::before { content:'›'; color:rgba(0,100,255,0.4); font-size:1rem; }
+.footer-links a:hover { color:var(--blue-glow); }
+.footer-bottom { border-top:1px solid rgba(255,255,255,0.05); padding-top:22px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.footer-copy { font-family:'Share Tech Mono',monospace; font-size:0.52rem; color:rgba(180,200,230,0.3); letter-spacing:0.08em; }
+.footer-hud { display:flex; align-items:center; gap:14px; font-family:'Share Tech Mono',monospace; font-size:0.48rem; color:rgba(180,200,230,0.3); letter-spacing:0.08em; }
+.live-dot { width:6px; height:6px; border-radius:50%; background:#44ee88; animation:ld 1s ease-in-out infinite; margin-right:4px; display:inline-block; }
+@keyframes ld{0%,100%{opacity:1}50%{opacity:0}}
+
+@media(max-width:1024px){
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .podcast-layout{grid-template-columns:1fr;}
+  .about-layout{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .nav-shop-btn{display:none;}
+  .hamburger{display:flex;}
+  .why-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  section{padding:50px 0;}
+  .hero-stats{flex-wrap:wrap;}
+  .stat-item{flex:1 1 45%;}
+}
+</style>
+</head>
+<body>
+
+<!-- CHROME HEADER -->
+<header id="chrome-header">
+  <div class="header-inner">
+    <a href="#home">
+      <span class="logo-text-fallback">EXPLORING THE INDIES</span>
+    </a>
+    <div class="header-divider"></div>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">HOME</a></li>
+      <li><a href="#podcast">PODCAST</a></li>
+      <li><a href="#merch">MERCH</a></li>
+      <li><a href="#why">WHY US</a></li>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+    <a href="#merch" class="nav-shop-btn">⚡ MERCH VAULT</a>
+    <button class="hamburger" onclick="toggleMobile()" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobile()">HOME</a>
+  <a href="#podcast" onclick="closeMobile()">PODCAST</a>
+  <a href="#merch" onclick="closeMobile()">MERCH</a>
+  <a href="#why" onclick="closeMobile()">WHY US</a>
+  <a href="#about" onclick="closeMobile()">ABOUT</a>
+  <a href="#contact" onclick="closeMobile()">CONTACT</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-spotlight">
+    <div class="spot spot-blue"></div>
+    <div class="spot spot-blue"></div>
+    <div class="spot spot-red"></div>
+    <div class="spot spot-red"></div>
+    <div class="spot spot-blue"></div>
+  </div>
+  <div class="hero-glow-blue"></div>
+  <div class="hero-glow-red"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-logo-wrap">
+      <div class="hero-logo-text">EXPLORING THE INDIES</div>
+    </div>
+
+    <div class="hero-badge">★ ENTER THE ARENA · UK WRESTLING CULTURE · LIVE NOW ★</div>
+
+    <h1 class="hero-title">
+      <span class="blue-line">THE HOME OF</span>
+      <span class="red-line">UK WRESTLING</span>
+    </h1>
+
+    <p class="hero-sub">PODCAST<span>◆</span>MEDIA<span>◆</span>COMMUNITY</p>
+
+    <div class="hero-buttons">
+      <a href="https://youtube.com/@exploringtheindies?si=pFReRgECXpeA6Zc5" target="_blank" class="svr-btn red">▶ WATCH ON YOUTUBE</a>
+      <a href="#merch" class="svr-btn blue">🔒 MERCH VAULT</a>
+      <a href="#about" class="svr-btn chrome">⚡ ABOUT ETI</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">1</span>
+        <span class="stat-label">EPISODES</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">32</span>
+        <span class="stat-label">FOLLOWERS</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">2026</span>
+        <span class="stat-label">SEASON</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">LIVE</span>
+        <span class="stat-label">WEEKLY</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>SCROLL TO ENTER</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="svr-divider"></div>
+<div class="ticker-wrap">
+  <div class="ticker-label">⚡ LIVE FEED</div>
+  <div class="ticker-inner" id="ticker">
+    <span>New episodes on YouTube every week</span>
+    <span>UK Wrestling Culture — est. 2026</span>
+    <span>Follow on TikTok &amp; Instagram now</span>
+    <span>Merch drop coming soon — stay locked</span>
+    <span>Subscribe on YouTube @exploringtheindies</span>
+    <span>32 followers and growing — get in early</span>
+    <span>New episodes on YouTube every week</span>
+    <span>UK Wrestling Culture — est. 2026</span>
+    <span>Follow on TikTok &amp; Instagram now</span>
+    <span>Merch drop coming soon — stay locked</span>
+    <span>Subscribe on YouTube @exploringtheindies</span>
+    <span>32 followers and growing — get in early</span>
+  </div>
+</div>
+<div class="svr-divider"></div>
+
+<!-- PODCAST -->
+<section id="podcast" class="bg-blue-dark">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag blue">▶ NOW PLAYING</span>
+      <h2 class="section-title"><span class="blue">THE</span> <span class="chrome">PODCAST</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="podcast-layout">
+      <div class="yt-screen-panel">
+        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:#000;">
+          <iframe
+            src="https://www.youtube.com/embed/fQMmylCC_bY?si=jiS95jLKfKOUdL1w"
+            title="Exploring The Indies — Episode 1"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;">
+          </iframe>
+        </div>
+        <div class="yt-bezel">
+          <span>@EXPLORINGTHEINDIES</span>
+          <span class="yt-live">● EP 01</span>
+        </div>
+      </div>
+      <div>
+        <p style="font-family:'Orbitron',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.15em;color:var(--text-dim);margin-bottom:14px;text-transform:uppercase;">FIND US ON:</p>
+        <div class="plat-grid">
+          <a href="https://youtube.com/@exploringtheindies?si=pFReRgECXpeA6Zc5" target="_blank" class="plat-link"><span class="pi">▶️</span> YouTube — @exploringtheindies</a>
+          <a href="https://www.tiktok.com/@exploringtheindies" target="_blank" class="plat-link"><span class="pi">🎵</span> TikTok — @exploringtheindies</a>
+          <a href="https://www.instagram.com/exploringtheindies/" target="_blank" class="plat-link"><span class="pi">📸</span> Instagram — @exploringtheindies</a>
+          <div class="plat-link plat-coming-soon"><span class="pi">🟢</span> Spotify <span class="cs-tag">COMING SOON</span></div>
+          <div class="plat-link plat-coming-soon"><span class="pi">🎧</span> Apple Podcasts <span class="cs-tag">COMING SOON</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="svr-divider"></div>
+
+<!-- MERCH VAULT -->
+<section id="merch" class="bg-red-dark">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag red">🔒 RESTRICTED</span>
+      <h2 class="section-title"><span class="red">MERCH</span> <span class="chrome">VAULT</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div id="merch-locked">
+      <div class="merch-lock-box">
+        <span class="lock-icon">🔒</span>
+        <div class="lock-h">RESTRICTED ACCESS</div>
+        <p class="lock-p">The merch vault is password protected. Enter your access code to unlock the drop.</p>
+        <div class="pw-form">
+          <input type="password" class="pw-input" id="pwInput" placeholder="ENTER CODE" onkeydown="if(event.key==='Enter')checkPw()">
+          <button class="svr-btn blue" onclick="checkPw()" style="justify-content:center;">🔓 UNLOCK VAULT</button>
+          <div class="pw-err" id="pwErr">⚠ ACCESS DENIED — WRONG CODE</div>
+        </div>
+      </div>
+    </div>
+    <div id="merch-unlocked">
+      <div class="merch-cs-box">
+        <div style="font-size:4rem;margin-bottom:16px;">👕</div>
+        <h3>COMING SOON</h3>
+        <p>No drops yet — we're just getting started. Follow on TikTok and Instagram to be first in line when the first ETI merch goes live.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a href="https://www.tiktok.com/@exploringtheindies" target="_blank" class="svr-btn blue">🎵 TIKTOK</a>
+          <a href="https://www.instagram.com/exploringtheindies/" target="_blank" class="svr-btn red">📸 INSTAGRAM</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="svr-divider"></div>
+
+<!-- WHY JOIN -->
+<section id="why" class="bg-neutral">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag chrome">⚡ JOIN THE MOVEMENT</span>
+      <h2 class="section-title"><span class="chrome">WHY</span> <span class="blue">JOIN</span> <span class="red">US</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card blue-side">
+        <span class="why-icon">🎙️</span>
+        <div class="why-num">// 01 · PODCAST</div>
+        <div class="why-title">WEEKLY EPISODES</div>
+        <p class="why-text">Reviews, reactions, interviews and deep dives into UK wrestling culture. Every week on YouTube. No filler — just wrestling.</p>
+      </div>
+      <div class="why-card red-side">
+        <span class="why-icon">👕</span>
+        <div class="why-num">// 02 · MERCH</div>
+        <div class="why-title">MERCH INCOMING</div>
+        <p class="why-text">Wrestling streetwear designed for the culture. First drop is coming. Follow us on TikTok and Instagram to be first in line.</p>
+      </div>
+      <div class="why-card blue-side">
+        <span class="why-icon">🏆</span>
+        <div class="why-num">// 03 · COVERAGE</div>
+        <div class="why-title">INDIE SCENE</div>
+        <p class="why-text">Progress, Revolver, OTT and every promotion that matters on the UK indie scene. Coverage the mainstream completely misses.</p>
+      </div>
+      <div class="why-card red-side">
+        <span class="why-icon">🤝</span>
+        <div class="why-num">// 04 · COMMUNITY</div>
+        <div class="why-title">GET IN EARLY</div>
+        <p class="why-text">We're just starting out with 32 followers. Get in at the ground floor and help build something real around UK wrestling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="svr-divider"></div>
+
+<!-- ABOUT -->
+<section id="about" class="bg-blue-dark">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag blue">🏆 OUR STORY</span>
+      <h2 class="section-title"><span class="blue">ABOUT</span> <span class="chrome">ETI</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-layout">
+      <div class="about-visual">
+        <div class="career-badge">// CAREER MODE — JUST STARTED</div>
+        <span class="about-shield">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
+        <div class="about-brand-name">EXPLORING THE INDIES</div>
+        <div class="about-brand-sub">EST. 2026 · UK INDEPENDENT WRESTLING MEDIA</div>
+      </div>
+      <div>
+        <div class="about-mission">// MISSION STATEMENT</div>
+        <h2 class="about-title">PUT UK WRESTLING ON THE MAP</h2>
+        <p class="about-text">Exploring The Indies was built by fans, for fans. We got tired of UK wrestling being overlooked, underreported, and underestimated — so we built the platform we wanted to exist.</p>
+        <p class="about-text">From podcast episodes to eventual merch drops, everything we do is about putting UK wrestling culture front and centre with the energy it deserves.</p>
+        <div class="timeline">
+          <div class="tl-item"><span class="tl-yr">2026</span><span class="tl-ev">ETI launches. Podcast goes live. We're just getting started — 32 followers and rising.</span></div>
+          <div class="tl-item"><span class="tl-yr">SOON</span><span class="tl-ev">First merch drop incoming. Community growing. Episodes dropping weekly on YouTube.</span></div>
+          <div class="tl-item"><span class="tl-yr">???</span><span class="tl-ev">Exclusive wrestler interviews. Media partnerships. UK wrestling firmly on the map.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="svr-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-neutral">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag chrome">⚙️ GET IN TOUCH</span>
+      <h2 class="section-title"><span class="chrome">CONTACT</span> <span class="red">ETI</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card blue">
+        <span class="contact-icon">🤝</span>
+        <div class="contact-type">// PARTNERSHIPS</div>
+        <div class="contact-title">BRAND DEALS & SPONSORSHIP</div>
+        <p class="contact-desc">Want to reach UK wrestling fans? We're open to working with brands that get the culture. Get in touch.</p>
+        <a href="mailto:mourningalphonso@gmail.com?subject=Partnership%20%2F%20Brand%20Deal%20Enquiry&body=Hi%20ETI%20team%2C%0A%0AI%27m%20interested%20in%20discussing%20a%20brand%20deal%20%2F%20sponsorship%20opportunity.%0A%0A" class="contact-cta">ENQUIRE NOW ▶</a>
+      </div>
+      <div class="contact-card red">
+        <span class="contact-icon">🎤</span>
+        <div class="contact-type">// BOOKINGS</div>
+        <div class="contact-title">GUEST APPEARANCES & PRESS</div>
+        <p class="contact-desc">Podcast appearances and press enquiries welcome. If you want ETI involved, let's make it happen.</p>
+        <a href="mailto:mourningalphonso@gmail.com?subject=Booking%20%2F%20Guest%20Appearance%20Enquiry&body=Hi%20ETI%20team%2C%0A%0AI%27d%20like%20to%20enquire%20about%20a%20guest%20appearance%20or%20press%20opportunity.%0A%0A" class="contact-cta">BOOK NOW ▶</a>
+      </div>
+      <div class="contact-card mid">
+        <span class="contact-icon">📬</span>
+        <div class="contact-type">// GENERAL</div>
+        <div class="contact-title">FAN MAIL & ENQUIRIES</div>
+        <p class="contact-desc">Got a tip or just want to talk wrestling? The inbox is always open. We actually reply.</p>
+        <a href="mailto:mourningalphonso@gmail.com?subject=General%20Enquiry&body=Hi%20ETI%20team%2C%0A%0A" class="contact-cta">MESSAGE US ▶</a>
+      </div>
+    </div>
+    <div class="social-btn-row">
+      <a href="https://youtube.com/@exploringtheindies?si=pFReRgECXpeA6Zc5" target="_blank" class="svr-btn red">▶ YouTube</a>
+      <a href="https://www.tiktok.com/@exploringtheindies" target="_blank" class="svr-btn blue">🎵 TikTok</a>
+      <a href="https://www.instagram.com/exploringtheindies/" target="_blank" class="svr-btn chrome">📸 Instagram</a>
+    </div>
+  </div>
+</section>
+
+<div class="svr-divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <span class="footer-logo-text">EXPLORING THE <span>INDIES</span></span>
+        <p class="footer-desc">The home of UK wrestling culture. Podcast, media and community. Putting British wrestling on the map since 2026.</p>
+        <div class="footer-socials">
+          <a href="https://youtube.com/@exploringtheindies?si=pFReRgECXpeA6Zc5" target="_blank" class="social-icon">▶️</a>
+          <a href="https://www.tiktok.com/@exploringtheindies" target="_blank" class="social-icon">🎵</a>
+          <a href="https://www.instagram.com/exploringtheindies/" target="_blank" class="social-icon">📸</a>
+          <a href="#" class="social-icon">💬</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">CONTENT</div>
+        <ul class="footer-links">
+          <li><a href="#podcast">YouTube Channel</a></li>
+          <li><a href="#podcast">All Episodes</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">SHOP</div>
+        <ul class="footer-links">
+          <li><a href="#merch">Merch Vault</a></li>
+          <li><a href="#merch">Coming Soon</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">BRAND</div>
+        <ul class="footer-links">
+          <li><a href="#about">About ETI</a></li>
+          <li><a href="#contact">Partnerships</a></li>
+          <li><a href="#contact">Press</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 EXPLORING THE INDIES · UK WRESTLING MEDIA · ALL RIGHTS RESERVED</div>
+      <div class="footer-hud">
+        <span><span class="live-dot"></span>SITE LIVE</span>
+        <span>⚡ NEW EPS WEEKLY</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMobile(){ document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMobile(){ document.getElementById('mobileMenu').classList.remove('open'); }
+
+const t = document.getElementById('ticker');
+t.innerHTML += t.innerHTML;
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      const id = e.target.id;
+      navLinks.forEach(l => {
+        l.classList.remove('active');
+        if(l.getAttribute('href')==='#'+id) l.classList.add('active');
+      });
+    }
+  });
+}, {threshold:0.4});
+sections.forEach(s => obs.observe(s));
+
+navLinks.forEach(l => l.addEventListener('mouseenter', () => {
+  if(Math.random()>.6){
+    l.style.transform='translateX(-2px)';
+    setTimeout(()=>{ l.style.transform='translateX(2px)'; setTimeout(()=>l.style.transform='',60); },50);
+  }
+}));
+
+const PW = 'ETI2026';
+function checkPw(){
+  const v = document.getElementById('pwInput').value;
+  if(v===PW){
+    document.getElementById('merch-locked').style.display='none';
+    document.getElementById('merch-unlocked').classList.add('open');
+  } else {
+    const err = document.getElementById('pwErr');
+    err.classList.add('show');
+    document.getElementById('pwInput').value='';
+    setTimeout(()=>err.classList.remove('show'),2500);
+  }
+}
+</script>
+</body>
+</html>
